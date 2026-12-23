@@ -84,3 +84,9 @@
 .lost h1 { font-size: clamp(34px, 6vw, 64px); }
 .lost ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .lost li a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; color: #59318d; font-weight: 700; }
+
+/* Working terms under the process steps. */
+.terms { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(20px, 4vw, 68px); margin: clamp(24px, 3vw, 44px) 0 0; padding-top: clamp(20px, 2vw, 28px); border-top: 1px solid #55486b; }
+.terms dt { font-size: clamp(15px, 1.3vw, 18px); font-weight: 700; }
+.terms dd { margin: 6px 0 0; max-width: 39ch; color: #ded7ed; font-size: 14px; line-height: 1.6; }
+@media (max-width: 740px) { .terms { grid-template-columns: 1fr; } }
