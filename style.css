@@ -170,7 +170,7 @@ nav a { padding-block: 10px; white-space: nowrap; }
   background: #eeeaf6;
   isolation: isolate;
 }
-.hero-portrait { position: absolute; inset: 0 0 0 auto; width: var(--portrait-width); z-index: -2; background: #202937 url("assets/mahkamjon-portrait.webp") center / contain no-repeat; }
+.hero-portrait { position: absolute; inset: 0 0 0 auto; width: var(--portrait-width); z-index: -2; background-color: #202937; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, #f6f3fc 0%, #f3effb var(--portrait-start), transparent calc(var(--portrait-start) + min(18vw, 220px))); }
 .hero-grid { min-height: calc(var(--portrait-width) * 2 / 3); display: grid; grid-template-columns: 1fr; align-items: center; padding-block: clamp(22px, 2.7vw, 39px) 28px; padding-inline: var(--content-gutter); }
 .hero-copy { width: 52%; }

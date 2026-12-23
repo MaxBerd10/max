@@ -1,9 +1,43 @@
 // Extras only: the page is complete without this file.
 // Switching language keeps the section you are reading.
 document.querySelectorAll('.lang a').forEach(link => link.addEventListener('click', () => {
-  const current = [...document.querySelectorAll('main section[id]')].findLast(s => s.getBoundingClientRect().top < 120);
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const visible = sections.findLast(section => {
+    const box = section.getBoundingClientRect();
+    return box.top < innerHeight * 0.55 && box.bottom > 120;
+  });
+  const fromHash = sections.find(section => section.id === decodeURIComponent(location.hash.slice(1)));
+  const hashBox = fromHash?.getBoundingClientRect();
+  const current = (hashBox && hashBox.top < innerHeight && hashBox.bottom > 0 ? fromHash : visible) || fromHash;
   link.hash = current ? current.id : '';
 }));
+
+// Keep the phone tab bar in sync with the section currently being read.
+const dockLinks = [...document.querySelectorAll('.mobile-dock a')];
+if (dockLinks.length) {
+  const dockSections = dockLinks.map(link => document.querySelector(link.getAttribute('href')));
+  let dockQueued = false;
+  const updateDock = () => {
+    dockQueued = false;
+    const readingLine = scrollY + innerHeight * 0.36;
+    let current = 0;
+    dockSections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top + scrollY <= readingLine) current = index;
+    });
+    dockLinks.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  const queueDock = () => {
+    if (dockQueued) return;
+    dockQueued = true;
+    requestAnimationFrame(updateDock);
+  };
+  addEventListener('scroll', queueDock, { passive: true });
+  addEventListener('resize', queueDock);
+  updateDock();
+}
 
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
