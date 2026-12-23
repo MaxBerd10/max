@@ -69,3 +69,8 @@
   .tilt { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease-out, box-shadow .35s, opacity .7s ease var(--delay, 0s), translate .8s cubic-bezier(.2, .8, .2, 1) var(--delay, 0s); }
   .tilt:hover { box-shadow: 0 24px 60px #2e1c4830; }
 }
+
+/* Order link on each service card: opens Telegram with the service already named. */
+.services .service-order { grid-column: 2; justify-self: start; gap: 6px; min-height: 44px; margin: 0; font-size: 14px; }
+.services .service-order .link-icon { width: 16px; height: 16px; transition: transform .2s ease-out; }
+.services .service-order:hover .link-icon { transform: translateX(3px); }
