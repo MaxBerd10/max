@@ -329,3 +329,14 @@
     background: linear-gradient(#b48cff, #7136e9) 0 0 / 100% calc(var(--fill) * 100%) no-repeat #55486b;
   }
 }
+
+/* Desktop: the two smaller cards stack, and the screenshot grows to fill the height set by the Baaz card. */
+@media (min-width: 1051px) {
+  .project:not(:first-child) { display: flex; flex-direction: column; align-items: stretch; }
+  .project:not(:first-child) .project-image { display: flex; flex: 1 1 0; flex-direction: column; min-height: 230px; margin: 10px 10px 0; }
+  .project:not(:first-child) .project-image img { flex: 1 1 0; min-height: 0; height: 0; aspect-ratio: auto; }
+  .project:not(:first-child) .project-copy { flex: none; }
+}
+@media (min-width: 741px) and (max-width: 1050px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Room for the longest label ("РЕШЕНИЕ", "SOLUTION"). */
+.project-case div, .project:not(:first-child) .project-case div { grid-template-columns: 68px minmax(0, 1fr); }
