@@ -99,3 +99,11 @@ if (dockLinks.length) {
     card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
   });
 })();
+
+// Names for the visit counter (count.js, GoatCounter), which runs after this file and counts clicks on them.
+document.querySelectorAll('a[href*="t.me/"], a[href*="instagram.com/"], a[href*="linkedin.com/"]').forEach(link => {
+  const app = link.href.includes('t.me/') ? 'telegram' : link.href.includes('instagram') ? 'instagram' : 'linkedin';
+  const place = link.dataset.topic || (link.closest('main section[id]')?.id ?? (link.closest('footer') ? 'pastki qism' : 'tepa qism'));
+  link.dataset.goatcounterClick = `${app}: ${place}`;
+  link.dataset.goatcounterTitle = `${app} (${document.documentElement.lang})`;
+});
