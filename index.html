@@ -2,6 +2,8 @@
 <html lang="uz">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f1ff">
   <meta name="description" content="Mahkamjon Berdilloev — veb-saytlar, Telegram botlar, AI agentlar, SEO va biznes jarayonlarini avtomatlashtirish.">
@@ -22,10 +24,13 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://max.co.uz/#website","url":"https://max.co.uz/","name":"Kod Ortida","inLanguage":["uz","ru","en"],"publisher":{"@id":"https://max.co.uz/#person"}},{"@type":"Person","@id":"https://max.co.uz/#person","name":"Mahkamjon Berdilloev","alternateName":["Махкамжон Бердиллоев","Makhkamjon Berdilloev"],"jobTitle":"Full Stack Engineer","url":"https://max.co.uz/","image":"https://max.co.uz/assets/mahkamjon-portrait.webp","sameAs":["https://t.me/MaxBerd10","https://www.instagram.com/kod_ortida/","https://www.linkedin.com/in/makhkamjon-berdilloev-9a3003257/","https://github.com/MaxBerd10"]},{"@type":"ProfessionalService","@id":"https://max.co.uz/#service","name":"Kod Ortida","description":"Mahkamjon Berdilloev — veb-saytlar, Telegram botlar, AI agentlar, SEO va biznes jarayonlarini avtomatlashtirish.","url":"https://max.co.uz/","image":"https://max.co.uz/assets/share-uz.jpg","logo":"https://max.co.uz/assets/icon-180.png","founder":{"@id":"https://max.co.uz/#person"},"areaServed":"UZ"}]}</script>
   <!-- /seo-links -->
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/icon-96.png">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="style.css?v=tech-carousel-3">
-  <link rel="stylesheet" href="enhance.css?v=7">
+  <link rel="stylesheet" href="enhance.css?v=8">
   <script src="tech-carousel.js?v=3" defer></script>
   <script src="enhance.js?v=3" defer></script>
 </head>
@@ -42,7 +47,7 @@
   </div>
   <header class="site-header">
     <div class="wrap nav">
-      <a href="#" class="wordmark" aria-label="Kod Ortida bosh sahifasi"><img src="assets/mark.svg" width="36" height="36" alt=""><span>Kod<strong>Ortida</strong><small>FREELANCE STUDIO</small></span></a>
+      <a href="#" class="wordmark"><img src="assets/mark.svg" width="36" height="36" alt=""><span>Kod<strong>Ortida</strong><small>FREELANCE STUDIO</small></span></a>
       <nav aria-label="Asosiy navigatsiya">
         <a href="#main" class="nav-home">Bosh sahifa</a>
         <a href="#xizmatlar">Xizmatlar</a>
@@ -56,7 +61,7 @@
   </header>
   <main id="main">
     <section class="hero">
-      <div class="hero-portrait" aria-hidden="true"></div><p class="hero-script" aria-hidden="true">G‘oyadan<br>natijagacha<svg viewBox="0 0 90 16" width="68" height="14"><path d="M3 13Q45 2 87 3M24 15Q58 7 79 7" fill="none" stroke="#a382ff" stroke-width="1.5" stroke-linecap="round"/></svg></p>
+      <img class="hero-portrait" src="assets/mahkamjon-portrait.webp" srcset="assets/mahkamjon-portrait-800.webp 800w, assets/mahkamjon-portrait.webp 1536w" sizes="(max-width: 740px) 100vw, 63vw" width="1536" height="1024" fetchpriority="high" alt="Mahkamjon Berdilloev"><p class="hero-script" aria-hidden="true">G‘oyadan<br>natijagacha<svg viewBox="0 0 90 16" width="68" height="14"><path d="M3 13Q45 2 87 3M24 15Q58 7 79 7" fill="none" stroke="#a382ff" stroke-width="1.5" stroke-linecap="round"/></svg></p>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">MAHKAMJON BERDILLOEV · FULL STACK ENGINEER</p>
@@ -89,7 +94,7 @@
               <li><img src="assets/python.svg" alt="" width="24" height="24">Python</li>
               <li><img src="assets/django.svg" alt="" width="24" height="24">Django</li>
               <li><img src="assets/fastapi.svg" alt="" width="24" height="24">FastAPI</li>
-              <li><img src="assets/linux.svg" alt="" width="24" height="24">Linux</li>
+              <li><img src="assets/linux.webp" alt="" width="24" height="24">Linux</li>
               <li><img src="assets/postgresql.svg" alt="" width="24" height="24">PostgreSQL</li>
               <li><svg class="interface-icon tech-workflow" aria-hidden="true" width="24" height="24"><use href="assets/interface-icons.svg#link"></use></svg>CI/CD</li>
               <li><img src="assets/docker.svg" alt="" width="24" height="24">Docker</li>
@@ -120,22 +125,22 @@
           <article class="project" id="baaz-loyiha">
             <a class="project-image" href="https://baaztrucks.uz/" target="_blank" rel="noopener noreferrer" aria-label="Baaz Trucks saytini ochish">
               <span class="preview-bar"><span aria-hidden="true"></span>baaztrucks.uz</span>
-              <img src="assets/baaz-live.png" width="1112" height="714" loading="lazy" alt="Baaz Trucks mahsulot katalogi">
-              <img class="phone" src="assets/baaz-mobile.png" width="380" height="822" loading="lazy" alt="">
+              <img src="assets/baaz-live.webp" srcset="assets/baaz-live-720.webp 720w, assets/baaz-live.webp 1112w" sizes="(max-width: 740px) 92vw, 52vw" width="1112" height="714" loading="lazy" alt="Baaz Trucks mahsulot katalogi">
+              <img class="phone" src="assets/baaz-mobile.webp" width="380" height="822" loading="lazy" alt="">
             </a>
             <div class="project-copy"><p class="project-tag">TRANSPORT · KATALOG</p><h3>Baaz Trucks</h3><p>Maxsus transport katalogi va Telegram orqali ariza qabul qilish.</p><ul class="project-stack" aria-label="Texnologiyalar"><li>Next.js</li><li>TypeScript</li><li>Telegram Bot API</li></ul><a href="https://baaztrucks.uz/" target="_blank" rel="noopener noreferrer">Saytni ochish <svg class="interface-icon link-icon" aria-hidden="true" width="24" height="24"><use href="assets/interface-icons.svg#arrow-up-right"></use></svg></a><a class="project-second" href="https://katalog.baaztrucks.uz/" target="_blank" rel="noopener noreferrer">Onlayn katalog <svg class="interface-icon link-icon" aria-hidden="true" width="24" height="24"><use href="assets/interface-icons.svg#arrow-up-right"></use></svg></a></div>
           </article>
           <article class="project" id="fermi-loyiha">
             <a class="project-image" href="https://fermi.uz/" target="_blank" rel="noopener noreferrer" aria-label="FerMI saytini ochish">
               <span class="preview-bar"><span aria-hidden="true"></span>fermi.uz</span>
-              <img src="assets/fermi-live.png" width="1112" height="714" loading="lazy" alt="FerMI institutining bosh sahifasi">
+              <img src="assets/fermi-live.webp" srcset="assets/fermi-live-720.webp 720w, assets/fermi-live.webp 1112w" sizes="(max-width: 740px) 92vw, 24vw" width="1112" height="714" loading="lazy" alt="FerMI institutining bosh sahifasi">
             </a>
             <div class="project-copy"><p class="project-tag">TA’LIM · INSTITUT</p><h3>FerMI</h3><p>Institut faoliyati va ta’lim haqidagi ma’lumotlar jamlangan sayt.</p><a href="https://fermi.uz/" target="_blank" rel="noopener noreferrer">Saytni ochish <svg class="interface-icon link-icon" aria-hidden="true" width="24" height="24"><use href="assets/interface-icons.svg#arrow-up-right"></use></svg></a></div>
           </article>
           <article class="project" id="klinika-loyiha">
             <a class="project-image" href="https://fermiclinic.uz/" target="_blank" rel="noopener noreferrer" aria-label="Fermi Clinic saytini ochish">
               <span class="preview-bar"><span aria-hidden="true"></span>fermiclinic.uz</span>
-              <img src="assets/clinic-live.png" width="1112" height="714" loading="lazy" alt="Fermi Clinic saytining bosh sahifasi">
+              <img src="assets/clinic-live.webp" srcset="assets/clinic-live-720.webp 720w, assets/clinic-live.webp 1112w" sizes="(max-width: 740px) 92vw, 24vw" width="1112" height="714" loading="lazy" alt="Fermi Clinic saytining bosh sahifasi">
             </a>
             <div class="project-copy"><p class="project-tag">TIBBIYOT · KLINIKA</p><h3>Fermi Clinic</h3><p>Klinika xizmatlari va shifokorlar haqida ma’lumot beruvchi sayt.</p><a href="https://fermiclinic.uz/" target="_blank" rel="noopener noreferrer">Saytni ochish <svg class="interface-icon link-icon" aria-hidden="true" width="24" height="24"><use href="assets/interface-icons.svg#arrow-up-right"></use></svg></a></div>
           </article>
