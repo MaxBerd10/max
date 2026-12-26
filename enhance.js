@@ -1,16 +1,28 @@
 // Extras only: the page is complete without this file.
-// Switching language keeps the section you are reading.
-document.querySelectorAll('.lang a').forEach(link => link.addEventListener('click', () => {
-  const sections = [...document.querySelectorAll('main section[id]')];
-  const visible = sections.findLast(section => {
-    const box = section.getBoundingClientRect();
-    return box.top < innerHeight * 0.55 && box.bottom > 120;
-  });
-  const fromHash = sections.find(section => section.id === decodeURIComponent(location.hash.slice(1)));
-  const hashBox = fromHash?.getBoundingClientRect();
-  const current = (hashBox && hashBox.top < innerHeight && hashBox.bottom > 0 ? fromHash : visible) || fromHash;
-  link.hash = current ? current.id : '';
-}));
+// Switching language keeps the exact place: the top stays the top, and further down the same block stays under the header.
+// Texts differ in length per language, so the place is a block and the share of it already read, not pixels.
+(() => {
+  const key = 'lang-place', line = 90;
+  const blocks = () => [...document.querySelectorAll('main > section, #footer')];
+  try {
+    const place = JSON.parse(sessionStorage.getItem(key));
+    sessionStorage.removeItem(key);
+    const block = place && place.path === location.pathname && Date.now() - place.time < 15000 && blocks()[place.index];
+    if (block) {
+      const box = block.getBoundingClientRect();
+      scrollTo({ top: box.top + scrollY + box.height * place.share - line, behavior: 'instant' });
+    }
+  } catch { /* Storage is off: the page opens at the top. */ }
+  document.querySelectorAll('.lang a').forEach(link => link.addEventListener('click', event => {
+    if (scrollY < 40 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const index = blocks().findLastIndex(block => block.getBoundingClientRect().top <= line);
+    if (index < 0) return;
+    const box = blocks()[index].getBoundingClientRect();
+    try {
+      sessionStorage.setItem(key, JSON.stringify({ path: link.pathname, time: Date.now(), index, share: (line - box.top) / box.height }));
+    } catch { /* Storage is off. */ }
+  }));
+})();
 
 // Keep the phone tab bar in sync with the section currently being read.
 const dockLinks = [...document.querySelectorAll('.mobile-dock a')];
