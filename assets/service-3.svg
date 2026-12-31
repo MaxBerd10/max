@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130"><defs><linearGradient id="g" x2=".8" y2="1"><stop stop-color="#9540d4" stop-opacity=".55"/><stop offset="1" stop-color="#9540d4"/></linearGradient></defs><style>
+@media (prefers-reduced-motion: no-preference){
+path,circle,ellipse{transform-box:fill-box;transform-origin:center}
+path[fill^="url"]{animation:shine 4s ease-in-out infinite}
+ellipse{animation:orbit 6s ease-in-out infinite}
+@keyframes shine{50%{transform:scale(.77) rotate(24deg)}}
+@keyframes orbit{0%,100%{transform:rotate(-21deg)}50%{transform:rotate(18deg)}}
+}</style><g stroke="#9540d4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="white"><circle cx="120" cy="65" r="61" fill="#9540d4" opacity=".08" stroke="none"/><path d="M39 33h12m-6-6v12m148 43h10m-5-5v10" opacity=".5"/><path d="M115 14Q121 60 165 65Q120 71 115 115Q109 71 65 65Q109 59 115 14Z" fill="url(#g)"/><path d="M164 16q1 17 18 19-17 1-18 18-2-17-18-18 16-2 18-19ZM74 81q1 10 12 12-11 1-12 12-2-11-12-12 10-2 12-12Z"/><ellipse cx="119" cy="66" rx="86" ry="24" transform="rotate(-21 119 66)" fill="none" stroke-width="1.5"/></g></svg>

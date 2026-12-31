@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130"><defs><linearGradient id="g" x2=".8" y2="1"><stop stop-color="#6940df" stop-opacity=".55"/><stop offset="1" stop-color="#6940df"/></linearGradient></defs><style>
+@media (prefers-reduced-motion: no-preference){
+path,circle,ellipse{transform-box:fill-box;transform-origin:center}
+g>g path:last-child{animation:draw 4s ease-in-out infinite;stroke-dasharray:36}
+g>path:last-child{animation:click 4s ease-in-out infinite}
+@keyframes draw{0%,12%,100%{stroke-dashoffset:36}45%,90%{stroke-dashoffset:0}}
+@keyframes click{0%,100%{transform:translate(5px,4px)}24%,34%{transform:translate(-12px,-7px)}29%{transform:translate(-12px,-7px) scale(.81)}}
+}</style><g stroke="#6940df" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="white"><circle cx="120" cy="65" r="61" fill="#6940df" opacity=".08" stroke="none"/><path d="M39 33h12m-6-6v12m148 43h10m-5-5v10" opacity=".5"/><g transform="rotate(-7 120 68)"><rect x="61" y="26" width="110" height="78" rx="10"/><path d="M62 44h108"/><path d="M72 35h1m7 0h1m7 0h1" stroke-width="4"/><path d="m106 61-12 11 12 10m29-21 12 11-12 10m-11-26-8 31" fill="none" stroke-width="5"/></g><path d="m157 77 31 13-13 4-5 14z" fill="url(#g)" stroke="white"/></g></svg>

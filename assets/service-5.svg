@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130"><defs><linearGradient id="g" x2=".8" y2="1"><stop stop-color="#138572" stop-opacity=".55"/><stop offset="1" stop-color="#138572"/></linearGradient></defs><style>
+@media (prefers-reduced-motion: no-preference){
+path,circle,ellipse{transform-box:fill-box;transform-origin:center}
+path[stroke-width="4"]{stroke-dasharray:8 6;animation:flow 2.4s linear infinite}
+circle[fill^="url"]{animation:signal 2.4s ease-in-out infinite alternate}
+circle[cx="174"]{animation-delay:-2.4s}
+@keyframes flow{to{stroke-dashoffset:-42}}
+@keyframes signal{to{transform:scale(.74);opacity:.65}}
+}</style><g stroke="#138572" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="white"><circle cx="120" cy="65" r="61" fill="#138572" opacity=".08" stroke="none"/><path d="M39 33h12m-6-6v12m148 43h10m-5-5v10" opacity=".5"/><path d="M71 43h34q15 0 15 15v17q0 15 15 15h32M71 90h34q15 0 15-15V58q0-15 15-15h32" fill="none" stroke-width="4"/><rect x="44" y="25" width="36" height="36" rx="10"/><rect x="155" y="72" width="36" height="36" rx="10"/><circle cx="64" cy="90" r="13" fill="url(#g)"/><circle cx="174" cy="43" r="13" fill="url(#g)"/><path d="m165 90 6 6 11-13"/></g></svg>
