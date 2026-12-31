@@ -982,3 +982,11 @@
   .hero .hero-actions .button { font-size:13px; }
   .hero .hero-actions .button .link-icon { display:none; }
 }
+
+@media (min-width:741px) {
+  html:lang(ru) .hero .hero-copy h1 {
+    max-width:none;
+    font-size:min(3.95vw, 7.5svh, 82px);
+    line-height:1.08;
+  }
+}
