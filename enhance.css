@@ -992,3 +992,11 @@
 /* Buttons answer with colour only: nothing shifts up or down under the finger or cursor. */
 .button:hover { transform: none; }
 @media (max-width: 740px) { .button:active { transform: scale(.98); } }
+
+/* Wide screens: the menu stays at the top while the page scrolls, and marks the section being read. */
+@media (min-width: 741px) {
+  html { scroll-padding-top: var(--header-height, 87px); }
+  .site-header { position: sticky; top: 0; z-index: 20; }
+  .site-header nav .nav-home { border-color: transparent; }
+  .site-header nav a[aria-current] { border-color: var(--purple); }
+}

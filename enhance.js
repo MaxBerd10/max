@@ -180,6 +180,7 @@ document.querySelectorAll('a[href*="t.me/"], a[href*="instagram.com/"], a[href*=
   const measure = () => {
     const height = bars.reduce((sum, el) => sum + el.getBoundingClientRect().height, 0);
     hero.style.setProperty('--intro-bars', height + 'px');
+    document.documentElement.style.setProperty('--header-height', bars[1].getBoundingClientRect().height + 'px');
   };
   measure();
   const observer = new ResizeObserver(measure);
@@ -369,4 +370,30 @@ dockLinks.forEach(link => link.addEventListener('click', () => {
     addEventListener('scrollend', land, { once: true });
     setTimeout(land, 1000);
   }));
+})();
+
+// The menu is always in view on wide screens, so it marks the section being read.
+(() => {
+  const links = [...document.querySelectorAll('.site-header nav a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    const line = innerHeight * .36;
+    let current = Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= line));
+    // The last two sections share the end of the page: there the clicked one wins, otherwise the last.
+    if (scrollY > 0 && document.documentElement.scrollHeight - innerHeight - scrollY < 2) {
+      const clicked = links.findIndex(link => link.hash === location.hash);
+      current = clicked === links.length - 2 ? clicked : links.length - 1;
+    }
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('hashchange', queue);
+  mark();
 })();
