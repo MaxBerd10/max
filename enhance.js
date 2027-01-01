@@ -343,3 +343,30 @@ dockLinks.forEach(link => link.addEventListener('click', () => {
     { transform:'scale(1)' }
   ], { duration:200, easing:'ease-out' });
 }));
+
+// A wheel flick up to the menu keeps sending events after the link is clicked and pulls the page back to the top.
+// Until the jump has landed and that old flick has ended, its events are ignored; a new scroll works at once.
+(() => {
+  let lastWheel = -Infinity, jump = 0, landed = true;
+  const guard = event => {
+    const now = performance.now(), sameFlick = now - lastWheel < 250;
+    lastWheel = now;
+    if (now - jump > 3000 || (landed && !sameFlick)) return stop();
+    if (event.cancelable && !event.ctrlKey) event.preventDefault();
+  };
+  const track = () => { lastWheel = performance.now(); };
+  const land = () => { landed = true; };
+  const stop = () => {
+    removeEventListener('wheel', guard, { capture: true });
+    addEventListener('wheel', track, { passive: true });
+  };
+  addEventListener('wheel', track, { passive: true });
+  document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => {
+    jump = performance.now();
+    landed = false;
+    removeEventListener('wheel', track);
+    addEventListener('wheel', guard, { capture: true, passive: false });
+    addEventListener('scrollend', land, { once: true });
+    setTimeout(land, 1000);
+  }));
+})();
