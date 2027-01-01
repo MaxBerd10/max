@@ -910,8 +910,6 @@
 @media(max-width:740px){
   html{scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}
   .site-header{padding-top:env(safe-area-inset-top)}
-  .site-header.compact{translate:0 -10px}
-  .site-header.compact .nav{translate:0 5px}
   .site-header.compact .wordmark{scale:.92;transform-origin:left}
   .mobile-lang a:active{scale:.9;background:#e6dafa}
   .hero .hero-copy h1{line-height:1.06;margin-block:9px 12px;text-wrap:balance}
@@ -990,3 +988,7 @@
     line-height:1.08;
   }
 }
+
+/* Buttons answer with colour only: nothing shifts up or down under the finger or cursor. */
+.button:hover { transform: none; }
+@media (max-width: 740px) { .button:active { transform: scale(.98); } }

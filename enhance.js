@@ -339,8 +339,7 @@ dockLinks.forEach(link => link.addEventListener('click', () => {
   if (!matchMedia('(max-width:740px) and (prefers-reduced-motion:no-preference)').matches) return;
   link.querySelector('.interface-icon').animate([
     { transform:'scale(1)' },
-    { transform:'scale(.84)', offset:.25 },
-    { transform:'translateY(-2px) scale(1.09)', offset:.65 },
+    { transform:'scale(.9)', offset:.35 },
     { transform:'scale(1)' }
-  ], { duration:280, easing:'ease-out' });
+  ], { duration:200, easing:'ease-out' });
 }));
