@@ -77,34 +77,38 @@
   }));
 })();
 
-// Keep the phone tab bar in sync with the section currently being read.
-const dockLinks = [...document.querySelectorAll('.mobile-dock a')];
-if (dockLinks.length) {
-  const dockSections = dockLinks.map(link => document.querySelector(link.getAttribute('href')));
-  let dockQueued = false;
-  const updateDock = () => {
-    dockQueued = false;
-    const readingLine = scrollY + innerHeight * 0.36;
-    let current = 0;
-    dockSections.forEach((section, index) => {
-      if (section && section.getBoundingClientRect().top + scrollY <= readingLine) current = index;
-    });
-    if (current === 2 && matchMedia('(max-width:740px)').matches &&
-        document.querySelector('#jarayon').getBoundingClientRect().top <= innerHeight * .36) current = -1;
-    dockLinks.forEach((link, index) => {
+// Mark the link of the section being read, in the top menu and in the phone tab bar.
+const followSections = (links, adjust) => {
+  const sections = links.map(link => document.querySelector(link.hash));
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    const line = innerHeight * .36;
+    const current = adjust(Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= line)), line);
+    links.forEach((link, index) => {
       if (index === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
   };
-  const queueDock = () => {
-    if (dockQueued) return;
-    dockQueued = true;
-    requestAnimationFrame(updateDock);
-  };
-  addEventListener('scroll', queueDock, { passive: true });
-  addEventListener('resize', queueDock);
-  updateDock();
-}
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('hashchange', queue);
+  mark();
+};
+
+const menuLinks = [...document.querySelectorAll('.site-header nav a')];
+followSections(menuLinks, current => {
+  // The last two sections share the end of the page: there the clicked one wins, otherwise the last.
+  if (!scrollY || document.documentElement.scrollHeight - innerHeight - scrollY >= 2) return current;
+  const last = menuLinks.length - 1;
+  return menuLinks[last - 1].hash === location.hash ? last - 1 : last;
+});
+
+const dockLinks = [...document.querySelectorAll('.mobile-dock a')];
+// The process and review sections have no tab, so nothing is marked there.
+followSections(dockLinks, (current, line) =>
+  current === 2 && document.querySelector('#jarayon').getBoundingClientRect().top <= line ? -1 : current);
 
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
@@ -130,7 +134,7 @@ if (dockLinks.length) {
     entry.target.classList.remove('wait');
     seen.unobserve(entry.target);
   }), { rootMargin: '0px 0px -8% 0px' });
-  ['.services article', '.project', '.repo-item', '.proof-grid article', '.section-title', '.contact-inner > div'].forEach(selector =>
+  ['.services article', '.project', '.repo-item', '.section-title', '.contact-inner > div'].forEach(selector =>
     all(selector).forEach((el, i) => {
       if (el.getBoundingClientRect().top < innerHeight) return;
       el.style.setProperty('--delay', `${(i % 3) * 0.09}s`);
@@ -145,7 +149,6 @@ if (dockLinks.length) {
     const progress = Math.min(1, Math.max(0, (innerHeight * 0.88 - box.top) / (innerHeight * 0.45))) * steps.length;
     steps.forEach((step, i) => {
       step.classList.toggle('on', progress > i + 0.05);
-      step.style.setProperty('--fill', Math.min(1, Math.max(0, progress - i)));
     });
   };
   let queued = false;
@@ -187,7 +190,7 @@ document.querySelectorAll('a[href*="t.me/"], a[href*="instagram.com/"], a[href*=
   bars.forEach(el => observer.observe(el));
 })();
 
-;(() => {
+(() => {
   const phone = matchMedia('(max-width:740px)');
   const [view, close, zoom, review] = ({
     en:['View image','Close','Zoom','Review'],
@@ -370,30 +373,4 @@ dockLinks.forEach(link => link.addEventListener('click', () => {
     addEventListener('scrollend', land, { once: true });
     setTimeout(land, 1000);
   }));
-})();
-
-// The menu is always in view on wide screens, so it marks the section being read.
-(() => {
-  const links = [...document.querySelectorAll('.site-header nav a')];
-  const sections = links.map(link => document.querySelector(link.hash));
-  let queued = false;
-  const mark = () => {
-    queued = false;
-    const line = innerHeight * .36;
-    let current = Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= line));
-    // The last two sections share the end of the page: there the clicked one wins, otherwise the last.
-    if (scrollY > 0 && document.documentElement.scrollHeight - innerHeight - scrollY < 2) {
-      const clicked = links.findIndex(link => link.hash === location.hash);
-      current = clicked === links.length - 2 ? clicked : links.length - 1;
-    }
-    links.forEach((link, index) => {
-      if (index === current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  };
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
-  addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue);
-  addEventListener('hashchange', queue);
-  mark();
 })();
